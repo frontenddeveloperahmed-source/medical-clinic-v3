@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>الخدمات والأطباء | مركز النخبة للعلاج الطبيعي والتجميل</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="apple-touch-icon" href="./favicon.svg" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="./index.html" class="brand">
+        <span class="brand-icon" aria-hidden="true">✚</span>
+        <span>مركز النخبة الطبي</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="التنقل الرئيسي">
+        <a href="./index.html" class="nav-link">الرئيسية</a>
+        <a href="./services.html" class="nav-link active">الخدمات والأطباء</a>
+        <a href="./booking.html" class="nav-link">احجز موعدك</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="themeToggle" class="theme-toggle" type="button" aria-label="تبديل الوضع الليلي والنهاري">🌙</button>
+        <a href="./booking.html" class="btn btn-primary btn-sm">احجز الآن</a>
+        <button id="hamburgerBtn" class="hamburger" type="button" aria-label="فتح القائمة" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Page Header -->
+    <section class="page-header">
+      <div class="container">
+        <h1>الخدمات والأطباء</h1>
+        <p>تصفح قائمة الخدمات الطبية والتجميلية حسب القسم، وتعرف على فريق الأطباء والأخصائيين المعتمدين لدينا.</p>
+      </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="section">
+      <div class="container">
+        <div class="filter-tabs" role="tablist" aria-label="تصفية الخدمات حسب القسم">
+          <button type="button" class="filter-btn active" data-filter="all">الكل</button>
+          <button type="button" class="filter-btn" data-filter="physio">العلاج الطبيعي</button>
+          <button type="button" class="filter-btn" data-filter="skin">العناية بالبشرة</button>
+          <button type="button" class="filter-btn" data-filter="laser">التجميل والليزر</button>
+        </div>
+
+        <div id="servicesGrid" class="grid-3">
+          <!-- Populated dynamically from js/main.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Medical Team Section -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">فريقنا الطبي</span>
+          <h2 class="section-title">الأطباء والأخصائيون</h2>
+          <p class="section-subtitle">اختر الطبيب المناسب لحالتك واحجز موعدك معه مباشرة.</p>
+        </div>
+
+        <div id="doctorsGrid" class="grid-4">
+          <!-- Populated dynamically from js/main.js -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>مركز النخبة للعلاج الطبيعي والتجميل</h4>
+          <p>مركز طبي متكامل يقدم خدمات العلاج الطبيعي وتأهيل الإصابات والعناية بالبشرة والليزر وفق أعلى معايير الجودة والسلامة.</p>
+        </div>
+        <div>
+          <h4>روابط سريعة</h4>
+          <ul>
+            <li><a href="./index.html">الرئيسية</a></li>
+            <li><a href="./services.html">الخدمات والأطباء</a></li>
+            <li><a href="./booking.html">حجز موعد وتواصل</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>معلومات التواصل</h4>
+          <ul>
+            <li>📍 شارع الجمهورية، برج النخبة الطبي، الدور الثالث</li>
+            <li>📞 هاتف: 01001234567</li>
+            <li>🕒 السبت - الخميس: 10 صباحاً – 10 مساءً</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        © 2026 مركز النخبة للعلاج الطبيعي والتجميل. جميع الحقوق محفوظة.
+      </div>
+    </div>
+  </footer>
+
+  <script src="./main.js"></script>
+</body>
+</html>

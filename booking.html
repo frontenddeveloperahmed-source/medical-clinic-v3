@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>حجز موعد وتواصل | مركز النخبة للعلاج الطبيعي والتجميل</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="apple-touch-icon" href="./favicon.svg" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="./index.html" class="brand">
+        <span class="brand-icon" aria-hidden="true">✚</span>
+        <span>مركز النخبة الطبي</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="التنقل الرئيسي">
+        <a href="./index.html" class="nav-link">الرئيسية</a>
+        <a href="./services.html" class="nav-link">الخدمات والأطباء</a>
+        <a href="./booking.html" class="nav-link active">احجز موعدك</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="themeToggle" class="theme-toggle" type="button" aria-label="تبديل الوضع الليلي والنهاري">🌙</button>
+        <a href="./booking.html" class="btn btn-primary btn-sm">احجز الآن</a>
+        <button id="hamburgerBtn" class="hamburger" type="button" aria-label="فتح القائمة" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Page Header -->
+    <section class="page-header">
+      <div class="container">
+        <h1>حجز موعد وتواصل معنا</h1>
+        <p>املأ البيانات التالية لتأكيد طلب الحجز الخاص بك وسنقوم بالتواصل معك فوراً لتأكيد الموعد.</p>
+      </div>
+    </section>
+
+    <!-- Booking Section -->
+    <section class="section">
+      <div class="container booking-layout">
+
+        <!-- Booking Form Card -->
+        <div class="form-card">
+          <div id="lastBookingBanner" class="last-booking-banner" role="status"></div>
+
+          <h2 style="margin-bottom: 1.5rem; font-size: 1.4rem;">نموذج الحجز الإلكتروني</h2>
+
+          <form id="bookingForm" novalidate>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="department" class="form-label">القسم الطبي <span>*</span></label>
+                <select id="department" name="department" class="form-control">
+                  <option value="">-- اختر القسم --</option>
+                  <option value="physio">العلاج الطبيعي والتأهيل</option>
+                  <option value="skin">العناية بالبشرة</option>
+                  <option value="laser">التجميل والليزر</option>
+                </select>
+                <span id="deptError" class="error-msg"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="doctor" class="form-label">الطبيب <span>*</span></label>
+                <select id="doctor" name="doctor" class="form-control">
+                  <option value="">-- اختر القسم أولاً --</option>
+                </select>
+                <span id="doctorError" class="error-msg"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="appointmentDate" class="form-label">اليوم / التاريخ <span>*</span></label>
+                <input type="date" id="appointmentDate" name="appointmentDate" class="form-control" />
+                <span id="dateError" class="error-msg"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="period" class="form-label">الفترة المفضلة <span>*</span></label>
+                <select id="period" name="period" class="form-control">
+                  <option value="">-- اختر الفترة --</option>
+                  <option value="morning">صباحية (10ص - 2م)</option>
+                  <option value="evening">مسائية (4م - 10م)</option>
+                </select>
+                <span id="periodError" class="error-msg"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="fullName" class="form-label">الاسم الكامل <span>*</span></label>
+                <input type="text" id="fullName" name="fullName" class="form-control" placeholder="مثال: أحمد محمد علي" />
+                <span id="nameError" class="error-msg"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="phone" class="form-label">رقم الهاتف <span>*</span></label>
+                <input type="tel" id="phone" name="phone" class="form-control" placeholder="01001234567" />
+                <span id="phoneError" class="error-msg"></span>
+              </div>
+
+              <div class="form-group full-width">
+                <label for="notes" class="form-label">ملاحظات إضافية (اختياري)</label>
+                <textarea id="notes" name="notes" rows="3" class="form-control" placeholder="اكتب أي تفاصيل أو استفسارات تود إخبار الطبيب بها..."></textarea>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block">تأكيد طلب الحجز</button>
+          </form>
+
+          <div id="confirmationBox" class="confirmation-box" role="alert"></div>
+        </div>
+
+        <!-- Contact Info Card -->
+        <aside class="form-card">
+          <h2 style="font-size: 1.35rem; margin-bottom: 0.5rem;">معلومات التواصل والموقع</h2>
+          <p style="color: var(--text-secondary); font-size: 0.92rem;">يسعدنا استقبال استفساراتكم وحجوزاتكم يومياً.</p>
+
+          <div class="info-list">
+            <div class="info-item">
+              <div class="info-icon" aria-hidden="true">📍</div>
+              <div>
+                <h4>العنوان</h4>
+                <p>شارع الجمهورية، برج النخبة الطبي، الدور الثالث (بجوار البنك الأهلي)</p>
+              </div>
+            </div>
+
+            <div class="info-item">
+              <div class="info-icon" aria-hidden="true">🕒</div>
+              <div>
+                <h4>مواعيد العمل</h4>
+                <p>السبت إلى الخميس: 10:00 صباحاً – 10:00 مساءً<br />الجمعة: إجازة أسبوعية</p>
+              </div>
+            </div>
+
+            <div class="info-item">
+              <div class="info-icon" aria-hidden="true">📞</div>
+              <div>
+                <h4>الاتصال الهاتفي</h4>
+                <p><a href="tel:01001234567" style="color: var(--primary); font-weight: 700;">01001234567</a></p>
+              </div>
+            </div>
+
+            <div class="info-item">
+              <div class="info-icon" aria-hidden="true">💬</div>
+              <div>
+                <h4>واتساب الاستقبال</h4>
+                <p><a href="https://wa.me/201001234567" target="_blank" rel="noopener noreferrer" style="color: var(--success); font-weight: 700;">تواصل مباشر عبر واتساب</a></p>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top: 1.75rem;">
+            <a href="https://maps.google.com" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-block btn-sm">
+              فتح موقع المركز على الخريطة
+            </a>
+          </div>
+        </aside>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>مركز النخبة للعلاج الطبيعي والتجميل</h4>
+          <p>مركز طبي متكامل يقدم خدمات العلاج الطبيعي وتأهيل الإصابات والعناية بالبشرة والليزر وفق أعلى معايير الجودة والسلامة.</p>
+        </div>
+        <div>
+          <h4>روابط سريعة</h4>
+          <ul>
+            <li><a href="./index.html">الرئيسية</a></li>
+            <li><a href="./services.html">الخدمات والأطباء</a></li>
+            <li><a href="./booking.html">حجز موعد وتواصل</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>معلومات التواصل</h4>
+          <ul>
+            <li>📍 شارع الجمهورية، برج النخبة الطبي، الدور الثالث</li>
+            <li>📞 هاتف: 01001234567</li>
+            <li>🕒 السبت - الخميس: 10 صباحاً – 10 مساءً</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        © 2026 مركز النخبة للعلاج الطبيعي والتجميل. جميع الحقوق محفوظة.
+      </div>
+    </div>
+  </footer>
+
+  <script src="./main.js"></script>
+</body>
+</html>
